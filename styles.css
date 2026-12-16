@@ -35,7 +35,7 @@ button { font: inherit; color: inherit; cursor: pointer; }
 a { color: var(--accent); }
 [hidden] { display: none !important; }
 
-/* desktop */
+
 
 .desktop {
   position: fixed;
