@@ -1,936 +1,358 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Ruusu Aavikko, portfolio</title>
-<link rel="stylesheet" href="styles.css">
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Ruusu Aavikko — Portfolio</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;700;900&family=Space+Mono:wght@400;700&family=Exo+2:wght@300;400;600;800&display=swap" rel="stylesheet">
 </head>
 <body>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-about" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="5" y="1" width="6" height="6" fill="#f0d2c2" stroke="#3a2d32"/>
-      <rect x="2" y="9" width="12" height="6" fill="#7a3b4f" stroke="#3a2d32"/>
-    </symbol>
-    <symbol id="i-skills" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="1" y="4" width="1" height="2" fill="#3a2d32"/><rect x="1" y="8" width="1" height="2" fill="#3a2d32"/>
-      <rect x="14" y="4" width="1" height="2" fill="#3a2d32"/><rect x="14" y="8" width="1" height="2" fill="#3a2d32"/>
-      <rect x="4" y="1" width="2" height="1" fill="#3a2d32"/><rect x="8" y="1" width="2" height="1" fill="#3a2d32"/>
-      <rect x="4" y="14" width="2" height="1" fill="#3a2d32"/><rect x="8" y="14" width="2" height="1" fill="#3a2d32"/>
-      <rect x="2" y="2" width="12" height="12" fill="#5e5256" stroke="#3a2d32"/>
-      <rect x="5" y="5" width="6" height="6" fill="#d9a9b8"/>
-    </symbol>
-    <symbol id="i-projects" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <path d="M1 3h5l2 2h7v9H1z" fill="#e2b95c" stroke="#3a2d32"/>
-      <path d="M1 7h14" stroke="#3a2d32"/>
-    </symbol>
-    <symbol id="i-cv" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <path d="M3 1h7l3 3v11H3z" fill="#fffafb" stroke="#3a2d32"/>
-      <path d="M5 7h6M5 9h6M5 11h4" stroke="#7a3b4f"/>
-    </symbol>
-    <symbol id="i-contact" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="1" y="3" width="14" height="10" fill="#fffafb" stroke="#3a2d32"/>
-      <path d="M1 3l7 6 7-6" fill="none" stroke="#3a2d32"/>
-    </symbol>
-    <symbol id="i-interests" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="1" y="4" width="14" height="8" fill="#5e5256" stroke="#3a2d32"/>
-      <path d="M4 6v4M2 8h4" stroke="#fffafb"/>
-      <rect x="10" y="6" width="2" height="2" fill="#d9a9b8"/>
-      <rect x="12" y="8" width="2" height="2" fill="#d9a9b8"/>
-    </symbol>
-    <symbol id="i-mine" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="7" y="1" width="2" height="14" fill="#3a2d32"/>
-      <rect x="1" y="7" width="14" height="2" fill="#3a2d32"/>
-      <rect x="3" y="3" width="10" height="10" fill="#5e5256" stroke="#3a2d32"/>
-      <rect x="5" y="5" width="2" height="2" fill="#fffafb"/>
-    </symbol>
-    <symbol id="i-bin" viewBox="0 0 16 16" shape-rendering="crispEdges">
-      <rect x="6" y="1" width="4" height="2" fill="#5e5256"/>
-      <rect x="3" y="3" width="10" height="1" fill="#3a2d32"/>
-      <path d="M4 5h8l-1 9H5z" fill="#a99ca1" stroke="#3a2d32"/>
-      <path d="M7 7v5M9 7v5" stroke="#5e5256"/>
-    </symbol>
-  </defs>
-</svg>
-
-<main class="desktop" id="desktop">
-
-  <div class="brand">
-    <h1 aria-label="Ruusu Aavikko"><span id="name-type" aria-hidden="true">Ruusu Aavikko</span></h1>
-    <p>Master's Student | Future Software Developer</p>
-  </div>
-
-  <nav class="icons" aria-label="Desktop">
-    <button class="icon" data-open="about"><svg><use href="#i-about"/></svg><span>About</span></button>
-    <button class="icon" data-open="skills"><svg><use href="#i-skills"/></svg><span>Skills</span></button>
-    <button class="icon" data-open="projects"><svg><use href="#i-projects"/></svg><span>Projects</span></button>
-    <button class="icon" data-open="interests"><svg><use href="#i-interests"/></svg><span>Interests</span></button>
-    <button class="icon" data-open="cv"><svg><use href="#i-cv"/></svg><span>CV</span></button>
-    <button class="icon" data-open="contact"><svg><use href="#i-contact"/></svg><span>Contact</span></button>
-    <button class="icon" data-open="readme"><svg><use href="#i-cv"/></svg><span>readme.txt</span></button>
-    <button class="icon" data-open="mines"><svg><use href="#i-mine"/></svg><span>Minesweeper</span></button>
-    <button class="icon" data-open="bin"><svg><use href="#i-bin"/></svg><span>Recycle Bin</span></button>
-  </nav>
-
-  <!-- ABOUT -->
-  <section class="win" data-id="about" data-title="About" style="--w:460px" hidden role="dialog" aria-label="About">
-    <header class="bar"><svg class="bar-icon"><use href="#i-about"/></svg><h2>About</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel">
-        <p>Hi, I'm Ruusu. I have a bachelor's degree in computer science and I'm now studying for a master's at the University of Turku.</p>
-        <p>I'm most interested in game development, human-computer interaction, interactive storytelling and new kinds of user interfaces. So far I've built a 2D combat game in Unity and a web-based learning game in Python.</p>
-        <p>I speak Finnish, English and Swedish.</p>
-        <!-- TODO: add more personal info here -->
+  <!-- Header with animated background and navigation -->
+  <header class="site-header">
+    <!-- Animated background with floating blobs -->
+    <div class="header-bg">
+      <div class="floating-blob blob1"></div>
+      <div class="floating-blob blob2"></div>
+      <div class="floating-dot dot1"></div>
+      <div class="floating-dot dot2"></div>
+      <div class="floating-dot dot3"></div>
+      <div class="parallax-layer" data-speed="0.5">
+        <div class="parallax-shape shape-1"></div>
+        <div class="parallax-shape shape-2"></div>
       </div>
     </div>
-  </section>
-
-  <!-- SKILLS -->
-  <section class="win" data-id="skills" data-title="Skills" style="--w:430px" hidden role="dialog" aria-label="Skills">
-    <header class="bar"><svg class="bar-icon"><use href="#i-skills"/></svg><h2>Skills</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel groups">
-        <p class="skill-detail" id="skill-detail">Click a skill with a dotted underline to see what I have done with it.</p>
-        <div><h3>Programming languages</h3>
-          <ul class="tags"><li><button type="button" class="skill" data-detail="Backend and database functionality of Oppimispeli, and projects during my bachelor's studies.">Python</button></li><li><button type="button" class="skill" data-detail="Object-oriented programming with classes, inheritance and interfaces. Small console programs and basic data structures.">Java</button></li><li><button type="button" class="skill" data-detail="Used for this portfolio, including the windows and the Minesweeper game.">JavaScript</button></li><li><button type="button" class="skill" data-detail="Unity scripting for Stardust: player controls, enemy AI, attacks, damage systems and game logic.">C#</button></li></ul></div>
-        <div><h3>Web</h3>
-          <ul class="tags"><li><button type="button" class="skill" data-detail="Frontend and user interface of Oppimispeli, and the structure of this portfolio.">HTML</button></li><li><button type="button" class="skill" data-detail="Styling and layout of Oppimispeli and of this portfolio.">CSS</button></li></ul></div>
-        <div><h3>Data and tools</h3>
-          <ul class="tags"><li><button type="button" class="skill" data-detail="Database systems studies and projects during my bachelor's.">SQL</button></li><li><button type="button" class="skill" data-detail="Loading and cleaning data, filtering, grouping and summarizing tables in Python.">Pandas</button></li><li><button type="button" class="skill" data-detail="Creating tables, writing queries with joins and filters, and connecting a database to an application.">MySQL</button></li><li><button type="button" class="skill" data-detail="Version control for my projects, which are published on GitHub.">Git/GitHub</button></li><li><button type="button" class="skill" data-detail="Everyday editor for Python, JavaScript, HTML and CSS.">VS Code</button></li><li><button type="button" class="skill" data-detail="Main editor for Java projects, including running and debugging them.">IntelliJ IDEA</button></li></ul></div>
-        <div><h3>Concepts and other</h3>
-          <ul class="tags"><li><button type="button" class="skill" data-detail="Classes, inheritance, encapsulation and polymorphism in Java and C#.">OOP</button></li><li><button type="button" class="skill" data-detail="Sorting and searching, lists, stacks, queues, trees and hash tables, and comparing time complexity.">Algorithms and data structures</button></li><li><button type="button" class="skill" data-detail="Built Stardust, a 2D combat sandbox, using Unity physics, weapon pickups and modular game design. Also optimized its performance.">Unity</button></li><li><button type="button" class="skill" data-detail="Command line basics: moving around files, editing them, running scripts and using Git.">Linux</button></li><li><button type="button" class="skill" data-detail="Everyday operating system, also used for development.">Windows</button></li><li><button type="button" class="skill" data-detail="Word for documents, Excel for tables and basic formulas, PowerPoint for presentations.">Microsoft Office</button></li></ul></div>
-        <div><h3>Working with others</h3>
-          <ul class="tags"><li>Collaboration</li><li>Communication</li><li>Problem solving</li><li>Adaptability</li><li>Time management</li></ul></div>
+    
+    <div class="container header-inner">
+      <div class="header-content">
+        <h1 class="site-title glitch" data-text="RUUSU AAVIKKO"></h1>
+        <p class="header-subtitle">Master's Student | Future Software Developer</p>
       </div>
+      <nav class="navbar" aria-label="Main navigation">
+        <ul class="navbar-menu">
+          <li class="navbar-item"><a class="navbar-link" href="#about">ℹ️ About</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#skills">⚙️ Skills</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#projects">📁 Projects</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#cv">📋 CV</a></li>
+          <li class="navbar-item"><a class="navbar-link" href="#contact">✉️ Contact</a></li>
+        </ul>
+      </nav>
     </div>
-  </section>
+    <div class="scroll-indicator"></div>
+  </header>
 
-  <!-- PROJECTS -->
-  <section class="win" data-id="projects" data-title="Projects" style="--w:600px" hidden role="dialog" aria-label="Projects">
-    <header class="bar"><svg class="bar-icon"><use href="#i-projects"/></svg><h2>Projects</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="filters" role="group" aria-label="Filter projects">
-        <button class="on" data-filter="all">All</button>
-        <button data-filter="games">Games</button>
-        <button data-filter="web">Web</button>
-        <button data-filter="embedded">Embedded</button>
-        <button data-filter="apps">Apps</button>
-        <button data-filter="data">Data</button>
+  <!-- Main content sections -->
+  <main class="container">
+    
+    <!-- About section -->
+    <section id="about" class="section">
+      <h2>About Me</h2>
+      <p>Welcome to my portfolio. I'm Ruusu Aavikko and I'm a master's degree student in Computer Science. 
+        I have a strong passion for software development and web technologies, and I enjoy creating interactive and engaging experiences.
+        Here, you'll find a selection of my projects that showcase my skills and interests in these areas.
+      </p>
+    </section>
+
+    <!-- Skills section -->
+    <section id="skills" class="section">
+      <h2>Skills</h2>
+      <div class="skills-grid">
+        <!-- Skill boxes -->
+        <div class="skill-box">
+          <span class="skill-icon">🎮</span>
+          <h3>C#</h3>
+          <p>Game development with Unity</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🌐</span>
+          <h3>JavaScript</h3>
+          <p>Web development & interactivity</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🎨</span>
+          <h3>Figma</h3>
+          <p>UI/UX design & prototyping</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🗄️</span>
+          <h3>SQL</h3>
+          <p>Database design & queries</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🐍</span>
+          <h3>Python</h3>
+          <p>Data & backend scripting</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">📱</span>
+          <h3>HTML & CSS</h3>
+          <p>Web design & styling</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">☕</span>
+          <h3>Java</h3>
+          <p>Object-oriented programming</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🐙</span>
+          <h3>GitHub</h3>
+          <p>Version control & collaboration</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🖼️</span>
+          <h3>Canva</h3>
+          <p>Graphic design & content creation</p>
+        </div>
+        <div class="skill-box">
+          <span class="skill-icon">🐧</span>
+          <h3>Linux</h3>
+          <p>System administration & command line</p>
+        </div>
       </div>
-      <div class="panel list">
+    </section>
 
-        <article data-cat="games">
-          <h3>Stardust</h3>
-          <ul class="tags small"><li>Unity</li><li>C#</li></ul>
-          <p>A 2D combat sandbox game made in Unity. I designed and built the player controls, enemy AI, combat systems and interactive environments.</p>
-          <ul class="points">
-            <li>Melee and ranged attacks, weapon pickups and a damage system.</li>
-            <li>Debugging and optimizing game performance along the way, with a focus on user-friendly game design.</li>
-          </ul>
-        </article>
-
-        <article data-cat="games web">
-          <h3>Oppimispeli</h3>
-          <ul class="tags small"><li>Python</li><li>HTML</li><li>CSS</li></ul>
-          <p>A web-based learning game with interactive exercises. You practice tasks and the game keeps track of your progress.</p>
-          <ul class="points">
-            <li>Python backend, HTML and CSS frontend.</li>
-            <li>I built the user interface, the database functionality and the content management features.</li>
-          </ul>
-        </article>
-
-        <article data-cat="games">
-          <h3>MUI Project</h3>
-          <p>A game project. <a href="https://github.com/MaijaRikala/MUI-project">Source on GitHub</a></p>
-        </article>
-
-        <article data-cat="embedded">
-          <h3>Arduino Reaction Game</h3>
-          <ul class="tags small"><li>Arduino</li></ul>
-          <p>A reaction time game built on an Arduino.</p>
-        </article>
-
-        <article data-cat="apps">
-          <h3>Mitä tekisin nyt?</h3>
-          <p>A small app built around the question "what should I do now?"</p>
-        </article>
-
-        <article data-cat="data">
-          <h3>Data Analysis Project</h3>
-          <p>A data analysis project.</p>
-        </article>
-
-        <article data-cat="apps">
-          <h3>Music player <span class="wip">in progress</span></h3>
-          <p>A music playing app.</p>
-        </article>
-
-        <article data-cat="apps">
-          <h3>Household chores manager <span class="wip">in progress</span></h3>
-          <p>An app for sharing out chores at home.</p>
-        </article>
-
+    <!-- Projects section -->
+    <section id="projects" class="section">
+      <h2>Projects</h2>
+      
+      <!-- Project filters -->
+      <div class="project-filters">
+        <button class="filter-btn active" data-filter="all">All Projects</button>
+        <button class="filter-btn" data-filter="games">🎮 Games</button>
+        <button class="filter-btn" data-filter="web">🌐 Web</button>
+        <button class="filter-btn" data-filter="data">📊 Data</button>
+        <button class="filter-btn" data-filter="hardware">⚡ Hardware</button>
+        <button class="filter-btn" data-filter="dev">🚧 In Development</button>
       </div>
+      
+      <ul class="projects-list">
+        <!-- Project items -->
+        <li class="project-item" data-category="games">
+          <img src="pictures/stardustPic.png" alt="Project 1 screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Stardust</strong>
+            <p>A Unity 2D combat sandbox featuring melee and projectile attacks, equipping/pickups, simple aiming, and damage handling.</p>
+            <!-- GitHub link for this project -->
+            <p><a class="project-link" href="https://github.com/8TonZa8/IGDT_2D" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> C#, Unity Engine</p>
+              <p><strong>Challenges:</strong> Balancing combat mechanics, optimizing performance for smooth gameplay.</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="web">
+          <img src="pictures/oppimispeliPicture.png" alt="Oppimispeli screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Oppimispeli</strong>
+            <p>Oppimispeli is a web-based learning game / practice system designed to provide learners with an interactive platform for studying and training.</p>
+            <p><a class="project-link" href="https://github.com/Rosel1a/Oppimispeli" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> HTML, CSS, JavaScript, MySQL</p>
+              <p><strong>Challenges:</strong> Creating engaging interactive learning modules and ensuring cross-browser compatibility.</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="hardware">
+          <img src="pictures/arduino project.png" alt="Arduino screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Arduino Reaction Game</strong>
+            <p>Built an Arduino-based reaction game using C/C++, featuring I2C LCD output, button input with debouncing, reaction-time measurement, and servo motor feedback.</p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> Arduino Nano, C/C++, Arduino IDE, I2C, LCD, Servo, Wokwi</p>
+              <p><strong>Challenges:</strong> Debugging both hardware connections and embedded software logic</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="web">
+          <img src="pictures/fiilisfundiPic.png" alt="Project 3 screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Mitä tekisin nyt?</strong>
+            <p>A simple personal website built with HTML and CSS to share fun ideas and practice web development, hosted on GitHub Pages.</p>
+            <p><a class="project-link" href="https://github.com/Rosel1a/Mita-tekisin-nyt-website" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> HTML, CSS</p>
+              <p><strong>Challenges:</strong> Designing a clean, responsive layout and deploying to GitHub Pages.</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="data">
+          <img src="pictures/dataAnalysisPic.png" alt="Project 4 screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Data Analysis Project</strong>
+            <p>This project analyzes Finnish household time-use survey data to uncover how people spend their daily time, 
+              how activities differ between groups, and which activities are related to each other using statistical methods.</p>
+            <p><a class="project-link" href="https://github.com/Rosel1a/Data-Analysis-Project" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> Python, Pandas, Matplotlib, Jupyter Notebook</p>
+              <p><strong>Challenges:</strong> Cleaning large datasets, performing statistical analysis, and visualizing insights effectively.</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="dev">
+          <img src="" alt="Project 5 screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Music playing app</strong>
+            <p>Spotify but better - in development</p>
+            <p><a class="project-link" href="https://github.com/yourusername/project-3" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> In development (planned: React, Node.js)</p>
+              <p><strong>Challenges:</strong> Designing an intuitive music streaming interface and integrating audio playback features.</p>
+            </div>
+          </div>
+        </li>
+        <li class="project-item" data-category="dev">
+          <img src="" alt="Project 6 screenshot" class="project-image">
+          <div class="project-content">
+            <strong>Household chores manager</strong>
+            <p>App for sharing chores among roommates - in development</p>
+            <p><a class="project-link" href="https://github.com/yourusername/project-3" target="_blank" rel="noopener noreferrer">🔗 View on GitHub</a></p>
+            <button class="view-details">View Details</button>
+            <div class="project-details" style="display:none;">
+              <p><strong>Tech Stack:</strong> In development (planned: React, Firebase)</p>
+              <p><strong>Challenges:</strong> Creating a fair chore assignment system and ensuring real-time updates for multiple users.</p>
+            </div>
+          </div>
+        </li>
+      </ul>
+    </section>
+
+    <!-- CV section -->
+    <section id="cv" class="section">
+      <h2>CV</h2>
+      <p>You can download my CV <a href="Ruusu_Aavikko_CV_Eng.pdf" download>here (PDF)</a>.</p>
+    </section>
+
+    <!-- Contact section -->
+    <section id="contact" class="section">
+      <h2>Contact</h2>
+      <p>Email: <a href="mailto:ruusu.aavikko@gmail.com">ruusu.aavikko@gmail.com</a></p>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="site-footer">
+    <div class="container">
+      <small>© <span id="year"></span> Ruusu Aavikko — All rights reserved.</small>
     </div>
-  </section>
+  </footer>
 
-  <!-- INTERESTS -->
-  <section class="win" data-id="interests" data-title="Interests" style="--w:440px" hidden role="dialog" aria-label="Interests">
-    <header class="bar"><svg class="bar-icon"><use href="#i-interests"/></svg><h2>Interests</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel">
-        <div class="interest">
-          <svg class="scene" viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="0" y="22" width="32" height="2" fill="#a99ca1"/>
-            <rect x="14" y="3" width="4" height="4" fill="#f0d2c2"/>
-            <rect x="13" y="7" width="6" height="8" fill="#7a3b4f"/>
-            <rect x="13" y="15" width="2" height="7" fill="#3a2d32"/>
-            <rect x="17" y="15" width="2" height="7" fill="#3a2d32"/>
-            <g class="fa">
-              <rect x="4" y="9" width="24" height="1" fill="#3a2d32"/>
-              <rect x="3" y="7" width="2" height="5" fill="#5e5256"/>
-              <rect x="27" y="7" width="2" height="5" fill="#5e5256"/>
-              <rect x="11" y="9" width="2" height="3" fill="#f0d2c2"/>
-              <rect x="19" y="9" width="2" height="3" fill="#f0d2c2"/>
-            </g>
-            <g class="fb">
-              <rect x="4" y="2" width="24" height="1" fill="#3a2d32"/>
-              <rect x="3" y="0" width="2" height="5" fill="#5e5256"/>
-              <rect x="27" y="0" width="2" height="5" fill="#5e5256"/>
-              <rect x="11" y="3" width="2" height="6" fill="#f0d2c2"/>
-              <rect x="19" y="3" width="2" height="6" fill="#f0d2c2"/>
-            </g>
-          </svg>
-          <div><h3>Gym</h3><p>Regular training, away from the screen.</p></div>
-        </div>
-        <div class="interest">
-          <svg class="scene" viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">
-            <rect x="9" y="12" width="14" height="8" fill="#5e5256"/>
-            <rect x="8" y="11" width="16" height="2" fill="#3a2d32"/>
-            <rect x="5" y="13" width="3" height="2" fill="#3a2d32"/>
-            <rect x="24" y="13" width="3" height="2" fill="#3a2d32"/>
-            <rect x="8" y="22" width="16" height="2" fill="#a99ca1"/>
-            <g class="flame">
-              <rect x="11" y="20" width="2" height="2" fill="#e2b95c"/>
-              <rect x="15" y="20" width="2" height="2" fill="#e2b95c"/>
-              <rect x="19" y="20" width="2" height="2" fill="#e2b95c"/>
-            </g>
-            <rect class="steam" x="12" y="8" width="2" height="2" fill="#a99ca1"/>
-            <rect class="steam s2" x="16" y="8" width="2" height="2" fill="#a99ca1"/>
-            <rect class="steam s3" x="20" y="8" width="2" height="2" fill="#a99ca1"/>
-          </svg>
-          <div><h3>Cooking</h3><p>Trying out new recipes at home.</p></div>
-        </div>
-        <div class="interest">
-          <svg class="scene" viewBox="0 0 32 24" shape-rendering="crispEdges" aria-hidden="true">
-            <rect class="coin" x="14" y="2" width="4" height="4" fill="#e2b95c"/>
-            <rect x="3" y="10" width="26" height="10" fill="#5e5256" stroke="#3a2d32"/>
-            <rect x="7" y="15" width="5" height="1" fill="#fffafb"/>
-            <rect x="9" y="13" width="1" height="5" fill="#fffafb"/>
-            <rect class="pb" x="21" y="13" width="2" height="2" fill="#d9a9b8"/>
-            <rect class="pb p2" x="24" y="15" width="2" height="2" fill="#d9a9b8"/>
-          </svg>
-          <div><h3>Gaming</h3><p>I like making games as much as playing them.</p></div>
-        </div>
-      </div>
-    </div>
-  </section>
+  <!-- Scripts -->
+  <script>
+    // Update footer year dynamically
+    document.getElementById('year').textContent = new Date().getFullYear();
 
-  <!-- CV -->
-  <section class="win" data-id="cv" data-title="CV" style="--w:470px" hidden role="dialog" aria-label="CV">
-    <header class="bar"><svg class="bar-icon"><use href="#i-cv"/></svg><h2>CV</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel">
-        <h3 class="sect">Education</h3>
-        <div class="entry">
-          <strong>Master of Science, University of Turku</strong>
-          <span>Sep 2025 to May 2027 (expected)</span>
-          <p>Specialisation in human-computer interaction and game development. My master's thesis is about the use of artificial intelligence in video games and players' attitudes towards it.</p>
-        </div>
-        <div class="entry">
-          <strong>Bachelor of Science, University of Eastern Finland</strong>
-          <span>Sep 2022 to May 2025</span>
-          <p>Computer science, with a focus on software development, programming and database systems. Projects in Python, SQL and web technologies.</p>
-        </div>
-
-        <h3 class="sect">Experience</h3>
-        <div class="entry">
-          <strong>International peer tutor, University of Eastern Finland</strong>
-          <span>Sep 2023 to Dec 2024</span>
-          <p>Supported Finnish- and English-speaking students at the start of their studies, and organized meetings and study events.</p>
-        </div>
-        <div class="entry">
-          <strong>Deputy board member, Serveri Ry</strong>
-          <span>Dec 2023 to Dec 2024</span>
-          <p>Supported the board and helped organize events for the student community.</p>
-        </div>
-
-        <p><a class="btn" href="Ruusu_Aavikko_CV.pdf">Open CV (PDF)</a></p>
-      </div>
-    </div>
-  </section>
-
-  <!-- CONTACT -->
-  <section class="win" data-id="contact" data-title="Contact" style="--w:360px" hidden role="dialog" aria-label="Contact">
-    <header class="bar"><svg class="bar-icon"><use href="#i-contact"/></svg><h2>Contact</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel">
-        <dl class="kv">
-          <dt>Email</dt><dd><a href="mailto:ruusu.aavikko@gmail.com">ruusu.aavikko@gmail.com</a></dd>
-          <dt>GitHub</dt><dd><a href="https://github.com/Rosel1a">github.com/Rosel1a</a></dd>
-          <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/ruusu-aavikko-4a4b273a0/">linkedin.com/in/ruusu-aavikko/</a></dd>
-          <dt>Location</dt><dd>Turku, Finland</dd>
-        </dl>
-      </div>
-    </div>
-  </section>
-
-  <!-- README -->
-  <section class="win" data-id="readme" data-title="readme.txt" style="--w:440px" hidden role="dialog" aria-label="readme.txt">
-    <header class="bar"><svg class="bar-icon"><use href="#i-cv"/></svg><h2>readme.txt - Notepad</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel">
-        <!-- TODO: edit these lines to be about you -->
-        <pre class="notepad">Hi, welcome to my desktop.
-
-* I live in Turku, Finland.
-* I aim to graduate with a Master's degree in spring 2027.
-* Right now I am building a music player app and a household chores manager.
-* The best way to reach me is email, see Contact.
-
-Tips:
-* Drag the windows by their title bars and resize
-  them from the bottom right corner.
-* Minesweeper is on the desktop if you need a break.
-* There is a cat on the taskbar. It falls asleep if
-  you keep still.</pre>
-      </div>
-    </div>
-  </section>
-
-  <!-- RECYCLE BIN -->
-  <section class="win" data-fixed data-id="bin" data-title="Recycle Bin" style="--w:340px" hidden role="alertdialog" aria-label="Recycle Bin error">
-    <header class="bar"><svg class="bar-icon"><use href="#i-bin"/></svg><h2>Recycle Bin</h2>
-      <div class="ctrl"><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="dialog">
-        <svg class="err" viewBox="0 0 16 16" shape-rendering="crispEdges" aria-hidden="true">
-          <rect x="1" y="1" width="14" height="14" fill="#7a3b4f" stroke="#3a2d32"/>
-          <path d="M5 5l6 6M11 5l-6 6" stroke="#ffffff" stroke-width="2"/>
-        </svg>
-        <p>Cannot delete: too many project ideas.</p>
-      </div>
-      <p class="dialog-btn"><button type="button" class="sbtn" data-act="close">OK</button></p>
-    </div>
-  </section>
-
-  <!-- MINESWEEPER -->
-  <section class="win" data-fixed data-id="mines" data-title="Minesweeper" style="--w:318px" hidden role="dialog" aria-label="Minesweeper">
-    <header class="bar"><svg class="bar-icon"><use href="#i-mine"/></svg><h2>Minesweeper</h2>
-      <div class="ctrl"><button data-act="min" aria-label="Minimize">_</button><button data-act="close" aria-label="Close">x</button></div>
-    </header>
-    <div class="body">
-      <div class="panel mines">
-        <div class="mines-head">
-          <output class="lcd" id="mines-left" aria-label="Mines left">010</output>
-          <button type="button" class="sbtn" id="mines-reset">Reset</button>
-          <output class="lcd" id="mines-time" aria-label="Seconds">000</output>
-        </div>
-        <div class="mines-board" id="mines-board"></div>
-        <div class="mines-foot">
-          <button type="button" class="sbtn" id="mines-flag" aria-pressed="false">Flag mode</button>
-          <span id="mines-status" aria-live="polite">Right-click or use flag mode to mark mines.</span>
-        </div>
-      </div>
-    </div>
-  </section>
-
-</main>
-
-<div class="cat" id="cat" aria-hidden="true">
-  <svg viewBox="0 0 16 10" shape-rendering="crispEdges">
-    <g class="walk">
-      <rect x="3" y="3" width="9" height="4" fill="#5e5256"/>
-      <rect x="11" y="1" width="4" height="4" fill="#5e5256"/>
-      <rect x="11" y="0" width="1" height="1" fill="#5e5256"/>
-      <rect x="14" y="0" width="1" height="1" fill="#5e5256"/>
-      <rect x="13" y="2" width="1" height="1" fill="#fffafb"/>
-      <rect x="1" y="1" width="1" height="3" fill="#5e5256"/>
-      <rect x="2" y="3" width="1" height="1" fill="#5e5256"/>
-      <g class="wa"><rect x="4" y="7" width="1" height="3" fill="#3a2d32"/><rect x="10" y="7" width="1" height="3" fill="#3a2d32"/></g>
-      <g class="wb"><rect x="6" y="7" width="1" height="3" fill="#3a2d32"/><rect x="8" y="7" width="1" height="3" fill="#3a2d32"/></g>
-    </g>
-    <g class="sit">
-      <rect x="3" y="6" width="9" height="4" fill="#5e5256"/>
-      <rect x="11" y="5" width="4" height="5" fill="#5e5256"/>
-      <rect x="11" y="4" width="1" height="1" fill="#5e5256"/>
-      <rect x="14" y="4" width="1" height="1" fill="#5e5256"/>
-      <rect x="13" y="7" width="1" height="1" fill="#fffafb"/>
-      <rect x="1" y="8" width="2" height="2" fill="#5e5256"/>
-    </g>
-    <g class="zz" fill="#7a3b4f">
-      <rect x="12" y="0" width="3" height="1"/><rect x="13" y="1" width="1" height="1"/><rect x="12" y="2" width="3" height="1"/>
-    </g>
-  </svg>
-</div>
-
-<footer class="taskbar">
-  <div class="start-wrap">
-    <button class="start" id="start" aria-expanded="false" aria-controls="start-menu">Start</button>
-    <ul class="start-menu" id="start-menu" hidden>
-      <li><button data-open="about">About</button></li>
-      <li><button data-open="skills">Skills</button></li>
-      <li><button data-open="projects">Projects</button></li>
-      <li><button data-open="interests">Interests</button></li>
-      <li><button data-open="cv">CV</button></li>
-      <li><button data-open="contact">Contact</button></li>
-      <li><button data-open="readme">readme.txt</button></li>
-      <li><button data-open="mines">Minesweeper</button></li>
-    </ul>
-  </div>
-  <div class="tasks" id="tasks"></div>
-  <button class="speaker" id="speaker" type="button" aria-pressed="true" aria-label="Sound on">
-    <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true">
-      <path d="M2 6h3l4-3v10l-4-3H2z" fill="currentColor"/>
-      <path class="waves" d="M11 5v6M13 3v10" stroke="currentColor" fill="none" stroke-width="1.5"/>
-      <path class="x" d="M11 6l4 4M15 6l-4 4" stroke="currentColor" fill="none" stroke-width="1.5"/>
-    </svg>
-  </button>
-  <time class="clock" id="clock"></time>
-</footer>
-
-<div class="boot" id="boot" hidden aria-hidden="true">
-  <pre id="boot-text"></pre>
-  <p>Click or press a key to skip</p>
-</div>
-
-<script>
-(function () {
-  var ctx, unlocked = false, skipNext = false, on = true, vol = 0.3;
-  try { on = localStorage.getItem('sound') !== 'off'; } catch (e) {}
-
-  function ac() {
-    if (!ctx) ctx = new (window.AudioContext || window.webkitAudioContext)();
-    if (ctx.state === 'suspended') ctx.resume();
-    return ctx;
-  }
-  function tone(freq, start, dur, type, g, slideTo) {
-    var c = ac(), t = c.currentTime + start, o = c.createOscillator(), v = c.createGain();
-    o.type = type; o.frequency.setValueAtTime(freq, t);
-    if (slideTo) o.frequency.exponentialRampToValueAtTime(slideTo, t + dur);
-    v.gain.setValueAtTime(0.0001, t);
-    v.gain.exponentialRampToValueAtTime(Math.max(0.0002, g * vol), t + 0.01);
-    v.gain.exponentialRampToValueAtTime(0.0001, t + dur);
-    o.connect(v); v.connect(c.destination); o.start(t); o.stop(t + dur + 0.02);
-  }
-  function noise(dur, from, to) {
-    var c = ac(), n = Math.floor(c.sampleRate * dur), buf = c.createBuffer(1, n, c.sampleRate), d = buf.getChannelData(0);
-    for (var i = 0; i < n; i++) d[i] = Math.random() * 2 - 1;
-    var s = c.createBufferSource(); s.buffer = buf;
-    var f = c.createBiquadFilter(); f.type = 'lowpass';
-    f.frequency.setValueAtTime(from, c.currentTime);
-    f.frequency.exponentialRampToValueAtTime(to, c.currentTime + dur);
-    var v = c.createGain();
-    v.gain.setValueAtTime(Math.max(0.0002, vol * 0.9), c.currentTime);
-    v.gain.exponentialRampToValueAtTime(0.0001, c.currentTime + dur);
-    s.connect(f); f.connect(v); v.connect(c.destination); s.start();
-  }
-  var sounds = {
-    click: function () { tone(900, 0, 0.04, 'square', 0.35); },
-    error: function () { tone(220, 0, 0.12, 'square', 0.4); tone(165, 0.14, 0.22, 'square', 0.4); },
-    open: function () { tone(440, 0, 0.09, 'triangle', 0.6); tone(660, 0.07, 0.13, 'triangle', 0.6); },
-    close: function () { tone(660, 0, 0.09, 'triangle', 0.6); tone(330, 0.07, 0.15, 'triangle', 0.6); },
-    flag: function () { tone(1200, 0, 0.03, 'square', 0.3); tone(800, 0.05, 0.04, 'square', 0.3); },
-    win: function () { [523, 659, 784, 1047].forEach(function (f, i) { tone(f, i * 0.11, 0.22, 'square', 0.35); }); },
-    boom: function () { noise(0.7, 1800, 60); tone(120, 0, 0.5, 'sawtooth', 0.5, 40); },
-    startup: function () { [523, 659, 784, 1047, 784].forEach(function (f, i) { tone(f, i * 0.18, 0.7, 'sine', 0.35); }); },
-    type: function () { tone(1400 + Math.random() * 300, 0, 0.02, 'square', 0.2); }
-  };
-
-  window.sfx = function (name) {
-    if (!on || !unlocked) return;
-    if (skipNext) { skipNext = false; return; }
-    sounds[name]();
-  };
-
-  /* browsers only allow audio after a click or key press, so the startup chime plays on the first one */
-  function unlock() {
-    if (unlocked) return;
-    unlocked = true;
-    ac();
-    if (on) {
-      sounds.startup();
-      skipNext = true;
-      setTimeout(function () { skipNext = false; }, 400);
-    }
-  }
-  document.addEventListener('pointerdown', unlock, true);
-  document.addEventListener('keydown', unlock, true);
-
-  document.addEventListener('click', function (e) {
-    if (e.target.closest('.filters button, .skill, .start, .btn, .sbtn')) window.sfx('click');
-  });
-
-  var sp = document.getElementById('speaker');
-  function paint() {
-    sp.classList.toggle('off', !on);
-    sp.setAttribute('aria-pressed', String(on));
-    sp.setAttribute('aria-label', on ? 'Sound on' : 'Sound off');
-  }
-  sp.addEventListener('click', function () {
-    on = !on;
-    try { localStorage.setItem('sound', on ? 'on' : 'off'); } catch (e) {}
-    paint();
-    if (on) sounds.click();
-  });
-  paint();
-})();
-
-(function () {
-  var desk = document.getElementById('desktop');
-  var tasks = document.getElementById('tasks');
-  var startBtn = document.getElementById('start');
-  var startMenu = document.getElementById('start-menu');
-  var wins = {};
-  var z = 10;
-  var opened = 0;
-
-  function mobile() { return window.matchMedia('(max-width: 720px)').matches; }
-
-  function focusWin(id) {
-    z += 1;
-    Object.keys(wins).forEach(function (k) {
-      wins[k].el.classList.toggle('active', k === id);
-      wins[k].btn.classList.toggle('on', k === id && !wins[k].el.hidden);
-    });
-    wins[id].el.style.zIndex = z;
-  }
-
-  var calm = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-
-  function openWin(id) {
-    var w = wins[id];
-    if (!w.placed) {
-      var n = opened % 6;
-      w.el.style.left = (130 + n * 32) + 'px';
-      w.el.style.top = (24 + n * 32) + 'px';
-      w.placed = true;
-      opened += 1;
-    }
-    var wasHidden = w.el.hidden;
-    w.el.hidden = false;
-    w.btn.hidden = false;
-    focusWin(id);
-    if (wasHidden) {
-      sfx(id === 'bin' ? 'error' : 'open');
-      if (!calm) {
-        w.el.classList.remove('pop');
-        void w.el.offsetWidth;
-        w.el.classList.add('pop');
+    // Typing effect for the header title
+    const title = document.querySelector('.site-title');
+    const text = 'RUUSU AAVIKKO';
+    title.textContent = '';
+    let i = 0;
+    function typeWriter() {
+      if (i < text.length) {
+        title.textContent += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 100);
       }
     }
-  }
+    setTimeout(typeWriter, 500);
 
-  function hideWin(id) {
-    var w = wins[id];
-    w.el.hidden = true;
-    w.el.classList.remove('pop', 'shrink', 'active');
-    w.btn.classList.remove('on');
-  }
-
-  function minWin(id) {
-    sfx('click');
-    if (calm || mobile()) { hideWin(id); return; }
-    wins[id].el.classList.remove('pop');
-    wins[id].el.classList.add('shrink');
-    setTimeout(function () { hideWin(id); }, 330);
-  }
-
-  function closeWin(id) {
-    sfx('close');
-    hideWin(id);
-    wins[id].btn.hidden = true;
-  }
-
-  document.querySelectorAll('.win').forEach(function (el) {
-    var id = el.dataset.id;
-    var btn = document.createElement('button');
-    btn.className = 'task';
-    btn.textContent = el.dataset.title;
-    btn.hidden = true;
-    tasks.appendChild(btn);
-    wins[id] = { el: el, btn: btn, placed: false };
-
-    if (!el.hasAttribute('data-fixed')) {
-      var grip = document.createElement('div');
-      grip.className = 'grip';
-      el.appendChild(grip);
-      grip.addEventListener('pointerdown', function (e) {
-        if (mobile()) return;
-        e.preventDefault();
-        e.stopPropagation();
-        focusWin(id);
-        var r = el.getBoundingClientRect();
-        var d = desk.getBoundingClientRect();
-        var sx = e.clientX, sy = e.clientY;
-        grip.setPointerCapture(e.pointerId);
-        function move(ev) {
-          var w = Math.max(260, Math.min(r.width + ev.clientX - sx, d.right - r.left));
-          var h = Math.max(160, Math.min(r.height + ev.clientY - sy, d.bottom - r.top));
-          el.style.width = w + 'px';
-          el.style.height = h + 'px';
+    // Toggle project details visibility
+    document.querySelectorAll('.view-details').forEach(button => {
+      button.addEventListener('click', () => {
+        const details = button.nextElementSibling;
+        if (details.style.display === 'none' || details.style.display === '') {
+          details.style.display = 'block';
+          button.textContent = 'Hide Details';
+        } else {
+          details.style.display = 'none';
+          button.textContent = 'View Details';
         }
-        function up() {
-          grip.removeEventListener('pointermove', move);
-          grip.removeEventListener('pointerup', up);
-        }
-        grip.addEventListener('pointermove', move);
-        grip.addEventListener('pointerup', up);
-      });
-    }
-
-    btn.addEventListener('click', function () {
-      if (el.hidden) openWin(id);
-      else if (el.classList.contains('active')) minWin(id);
-      else focusWin(id);
-    });
-
-    el.addEventListener('pointerdown', function () { focusWin(id); });
-
-    el.querySelectorAll('[data-act]').forEach(function (b) {
-      b.addEventListener('click', function () {
-        if (b.dataset.act === 'close') closeWin(id); else minWin(id);
       });
     });
 
-    var bar = el.querySelector('.bar');
-    bar.addEventListener('pointerdown', function (e) {
-      if (e.target.closest('button') || mobile()) return;
-      var r = el.getBoundingClientRect();
-      var d = desk.getBoundingClientRect();
-      var ox = e.clientX - r.left;
-      var oy = e.clientY - r.top;
-      bar.setPointerCapture(e.pointerId);
-      function move(ev) {
-        var x = ev.clientX - ox - d.left;
-        var y = ev.clientY - oy - d.top;
-        x = Math.max(-r.width + 90, Math.min(d.width - 90, x));
-        y = Math.max(0, Math.min(d.height - 30, y));
-        el.style.left = x + 'px';
-        el.style.top = y + 'px';
-      }
-      function up() {
-        bar.removeEventListener('pointermove', move);
-        bar.removeEventListener('pointerup', up);
-      }
-      bar.addEventListener('pointermove', move);
-      bar.addEventListener('pointerup', up);
-    });
-  });
-
-  document.querySelectorAll('[data-open]').forEach(function (b) {
-    b.addEventListener('click', function () {
-      openWin(b.dataset.open);
-      closeMenu();
-    });
-  });
-
-  function closeMenu() {
-    startMenu.hidden = true;
-    startBtn.setAttribute('aria-expanded', 'false');
-    startBtn.classList.remove('on');
-  }
-
-  startBtn.addEventListener('click', function (e) {
-    e.stopPropagation();
-    var show = startMenu.hidden;
-    startMenu.hidden = !show;
-    startBtn.setAttribute('aria-expanded', String(show));
-    startBtn.classList.toggle('on', show);
-  });
-  document.addEventListener('click', function (e) {
-    if (!e.target.closest('.start-wrap')) closeMenu();
-  });
-
-  document.addEventListener('keydown', function (e) {
-    if (e.key !== 'Escape') return;
-    closeMenu();
-    var top = null;
-    Object.keys(wins).forEach(function (k) {
-      if (!wins[k].el.hidden && (!top || +wins[k].el.style.zIndex > +wins[top].el.style.zIndex)) top = k;
-    });
-    if (top) closeWin(top);
-  });
-
-  document.querySelectorAll('.filters button').forEach(function (b) {
-    b.addEventListener('click', function () {
-      var f = b.dataset.filter;
-      b.parentNode.querySelectorAll('button').forEach(function (x) { x.classList.toggle('on', x === b); });
-      document.querySelectorAll('.list article').forEach(function (a) {
-        a.hidden = f !== 'all' && a.dataset.cat.split(' ').indexOf(f) < 0;
-      });
-    });
-  });
-
-  var cat = document.getElementById('cat');
-  var catX = 40, catDir = 1, catMode = 'walk', catSleep;
-  function catWake() {
-    clearTimeout(catSleep);
-    if (catMode === 'sleep') { catMode = 'walk'; cat.classList.remove('sleep'); }
-    catSleep = setTimeout(function () { catMode = 'sleep'; cat.classList.add('sleep'); }, 8000);
-  }
-  cat.style.left = catX + 'px';
-  if (calm) {
-    cat.classList.add('sleep');
-  } else {
-    setInterval(function () {
-      if (catMode !== 'walk') return;
-      catX += catDir * 2;
-      var max = window.innerWidth - 56;
-      if (catX > max) { catX = max; catDir = -1; }
-      if (catX < 8) { catX = 8; catDir = 1; }
-      cat.style.left = catX + 'px';
-      cat.classList.toggle('left', catDir < 0);
-    }, 60);
-    ['pointermove', 'pointerdown', 'keydown'].forEach(function (ev) { document.addEventListener(ev, catWake); });
-    catWake();
-  }
-
-  var skillBox = document.getElementById('skill-detail');
-  document.querySelectorAll('.skill').forEach(function (b) {
-    b.addEventListener('click', function () {
-      document.querySelectorAll('.skill').forEach(function (x) { x.classList.toggle('on', x === b); });
-      skillBox.textContent = b.textContent + ': ' + b.dataset.detail;
-    });
-  });
-
-  var clock = document.getElementById('clock');
-  function tick() {
-    clock.textContent = new Date().toLocaleTimeString('fi-FI', { hour: '2-digit', minute: '2-digit' });
-  }
-  tick();
-  setInterval(tick, 30000);
-
-  var nameEl = document.getElementById('name-type');
-  var bootEl = document.getElementById('boot');
-  var bootText = document.getElementById('boot-text');
-
-  function typeName() {
-    var full = nameEl.textContent, i = 0;
-    if (calm) return;
-    nameEl.textContent = '';
-    nameEl.parentNode.classList.add('typing');
-    var t = setInterval(function () {
-      i += 1;
-      nameEl.textContent = full.slice(0, i);
-      sfx('type');
-      if (i >= full.length) {
-        clearInterval(t);
-        setTimeout(function () { nameEl.parentNode.classList.remove('typing'); }, 2500);
-      }
-    }, 90);
-  }
-
-  function startDesktop() {
-    bootEl.hidden = true;
-    var rd = wins.readme;
-    rd.el.style.left = Math.max(150, desk.clientWidth - 440 - 24) + 'px';
-    rd.el.style.top = '70px';
-    rd.placed = true;
-    openWin('readme');
-    openWin('about');
-    typeName();
-  }
-
-  if (calm) {
-    startDesktop();
-  } else {
-    var lines = ['RUUSU-BIOS v1.0', 'Checking memory...... OK', 'Loading projects...... OK', 'Starting desktop_'];
-    var n = 0, done = false, bootTimer;
-    var finish = function () {
-      if (done) return;
-      done = true;
-      clearInterval(bootTimer);
-      startDesktop();
+    // Scroll-triggered animations
+    const observerOptions = {
+      threshold: 0.1,
+      rootMargin: '0px 0px -100px 0px'
     };
-    bootEl.hidden = false;
-    bootTimer = setInterval(function () {
-      if (n < lines.length) { bootText.textContent += (n ? '\n' : '') + lines[n]; n += 1; }
-      else finish();
-    }, 350);
-    bootEl.addEventListener('pointerdown', finish);
-    document.addEventListener('keydown', finish, { once: true });
-  }
-})();
 
-/* Minesweeper */
-(function () {
-  var W = 9, H = 9, M = 10;
-  var board = document.getElementById('mines-board');
-  var leftEl = document.getElementById('mines-left');
-  var timeEl = document.getElementById('mines-time');
-  var statusEl = document.getElementById('mines-status');
-  var flagBtn = document.getElementById('mines-flag');
-  var resetBtn = document.getElementById('mines-reset');
-  var cells, started, over, flags, revealed, timer, secs, flagMode;
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          entry.target.classList.add('visible');
+        }
+      });
+    }, observerOptions);
 
-  function pad(n) { return ('00' + Math.max(0, n)).slice(-3); }
-
-  function neighbors(i) {
-    var x = i % W, y = Math.floor(i / W), out = [];
-    for (var dy = -1; dy <= 1; dy++) {
-      for (var dx = -1; dx <= 1; dx++) {
-        if (!dx && !dy) continue;
-        var nx = x + dx, ny = y + dy;
-        if (nx >= 0 && nx < W && ny >= 0 && ny < H) out.push(ny * W + nx);
-      }
-    }
-    return out;
-  }
-
-  function reset() {
-    clearInterval(timer);
-    cells = [];
-    started = false; over = false; flags = 0; revealed = 0; secs = 0; flagMode = false;
-    flagBtn.classList.remove('on');
-    flagBtn.setAttribute('aria-pressed', 'false');
-    board.innerHTML = '';
-    for (var i = 0; i < W * H; i++) {
-      var b = document.createElement('button');
-      b.type = 'button';
-      b.dataset.i = i;
-      board.appendChild(b);
-      cells.push({ el: b, mine: false, open: false, flag: false, boom: false, n: 0 });
-    }
-    statusEl.textContent = 'Right-click or use flag mode to mark mines.';
-    draw();
-  }
-
-  function place(safe) {
-    var banned = neighbors(safe).concat(safe), placed = 0;
-    while (placed < M) {
-      var r = Math.floor(Math.random() * W * H);
-      if (cells[r].mine || banned.indexOf(r) >= 0) continue;
-      cells[r].mine = true;
-      placed += 1;
-    }
-    cells.forEach(function (c, i) {
-      c.n = neighbors(i).filter(function (j) { return cells[j].mine; }).length;
+    document.querySelectorAll('.section').forEach(section => {
+      observer.observe(section);
     });
-  }
 
-  function flood(i) {
-    var stack = [i];
-    while (stack.length) {
-      var k = stack.pop(), c = cells[k];
-      if (c.open || c.flag) continue;
-      c.open = true;
-      c.fresh = true;
-      c.d = Math.abs(k % W - i % W) + Math.abs(Math.floor(k / W) - Math.floor(i / W));
-      revealed += 1;
-      if (c.n === 0) {
-        neighbors(k).forEach(function (j) { if (!cells[j].open) stack.push(j); });
-      }
-    }
-  }
-
-  function lose(i) {
-    over = true;
-    clearInterval(timer);
-    cells.forEach(function (c) { if (c.mine) c.open = true; });
-    cells[i].boom = true;
-    statusEl.textContent = 'Boom. Press Reset to try again.';
-    sfx('boom');
-  }
-
-  function win() {
-    over = true;
-    clearInterval(timer);
-    cells.forEach(function (c) { if (c.mine) c.flag = true; });
-    flags = M;
-    statusEl.textContent = 'Cleared in ' + secs + ' seconds.';
-    sfx('win');
-  }
-
-  function openCell(i) {
-    var c = cells[i];
-    if (over || c.open || c.flag) return;
-    if (!started) {
-      started = true;
-      place(i);
-      timer = setInterval(function () { secs += 1; draw(); }, 1000);
-    }
-    if (c.mine) { lose(i); draw(); return; }
-    flood(i);
-    if (revealed === W * H - M) win(); else sfx('click');
-    draw();
-  }
-
-  function toggleFlag(i) {
-    var c = cells[i];
-    if (over || c.open) return;
-    c.flag = !c.flag;
-    flags += c.flag ? 1 : -1;
-    sfx(c.flag ? 'flag' : 'click');
-    draw();
-  }
-
-  function draw() {
-    cells.forEach(function (c) {
-      var cls = 'cell';
-      if (c.open) cls += ' open';
-      if (c.fresh) { cls += ' wave'; c.el.style.setProperty('--d', c.d); c.fresh = false; }
-      if (c.boom) cls += ' boom';
-      if (c.open && !c.mine && c.n) cls += ' n' + c.n;
-      c.el.className = cls;
-      c.el.textContent = c.open ? (c.mine ? '*' : (c.n || '')) : (c.flag ? 'F' : '');
-      c.el.setAttribute('aria-label', c.open ? (c.mine ? 'Mine' : c.n + ' nearby') : (c.flag ? 'Flagged' : 'Closed'));
+    // Parallax effect
+    window.addEventListener('scroll', () => {
+      const scrolled = window.pageYOffset;
+      const parallaxLayers = document.querySelectorAll('.parallax-layer');
+      
+      parallaxLayers.forEach(layer => {
+        const speed = layer.dataset.speed || 0.5;
+        layer.style.transform = `translateY(${scrolled * speed}px)`;
+      });
     });
-    leftEl.textContent = pad(M - flags);
-    timeEl.textContent = pad(secs);
-  }
 
-  board.addEventListener('click', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    var i = +b.dataset.i;
-    if (flagMode) toggleFlag(i); else openCell(i);
-  });
+    // Smooth scroll
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        const target = document.querySelector(this.getAttribute('href'));
+        if (target) {
+          target.scrollIntoView({
+            behavior: 'smooth',
+            block: 'start'
+          });
+        }
+      });
+    });
 
-  board.addEventListener('contextmenu', function (e) {
-    var b = e.target.closest('button');
-    if (!b) return;
-    e.preventDefault();
-    toggleFlag(+b.dataset.i);
-  });
+    // Project filtering
+    const filterButtons = document.querySelectorAll('.filter-btn');
+    const projectItems = document.querySelectorAll('.project-item');
 
-  flagBtn.addEventListener('click', function () {
-    flagMode = !flagMode;
-    flagBtn.classList.toggle('on', flagMode);
-    flagBtn.setAttribute('aria-pressed', String(flagMode));
-  });
+    filterButtons.forEach(button => {
+      button.addEventListener('click', () => {
+        // Remove active class from all buttons
+        filterButtons.forEach(btn => btn.classList.remove('active'));
+        // Add active class to clicked button
+        button.classList.add('active');
 
-  resetBtn.addEventListener('click', reset);
+        const filterValue = button.dataset.filter;
 
-  reset();
-})();
-</script>
+        // Filter projects
+        projectItems.forEach((project, index) => {
+          const category = project.dataset.category;
+          
+          if (filterValue === 'all' || category === filterValue) {
+            // Show project with staggered animation
+            setTimeout(() => {
+              project.classList.remove('hidden');
+              project.style.animation = 'none';
+              setTimeout(() => {
+                project.style.animation = 'fadeInProject 0.5s ease forwards';
+              }, 10);
+            }, index * 50);
+          } else {
+            // Hide project
+            project.classList.add('hidden');
+          }
+        });
+      });
+    });
+  </script>
 </body>
 </html>
